@@ -46,7 +46,7 @@ I used `fancybox` for a long time but there is a couple things I don't like abou
 First things first, import `modal` with:
 
 ```js
-import modal from '@cloudcmd/modal';
+import * as modal from '@cloudcmd/modal';
 ```
 
 Using build file:
@@ -73,7 +73,7 @@ modal.open(el, {
 });
 ```
 
-## open(images[, options])
+## open(items[, options])
 
 ```js
 const image = {
@@ -88,6 +88,28 @@ modal.open([image], {
     },
 });
 ```
+
+Images and videos can share a gallery. Set `index` to the zero-based item to show first.
+
+```js
+modal.open([
+    {href: 'cover.png', title: 'Cover'},
+    {href: 'clip.webm', title: 'First clip'},
+    {href: '/stream/42', type: 'video', title: 'Second clip'},
+], {
+    index: 1,
+    autoSize: true,
+    helpers: {title: true},
+});
+```
+
+The gallery recognizes `.mp4`, `.m4v`, `.webm`, `.ogv`, `.mov` and `.avi` URLs.
+Use `type: 'video'` or a MIME type such as `video/mp4` for other URLs.
+Playback depends on the browser's supported formats and codecs.
+
+Click the arrows or use the left and right arrow keys to change items.
+When the player has focus, the arrow keys keep their native controls.
+Switching items or closing the modal stops playback.
 
 ## close
 
