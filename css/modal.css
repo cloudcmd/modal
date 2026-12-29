@@ -43,7 +43,8 @@
     height: calc(100% - 40px);
 }
 
-.modal-image {
+.modal-image,
+.modal-video {
     max-width: 100%;
     max-height: calc(100vh - 60px);
     display: block;
@@ -90,6 +91,17 @@
 }
 
 .modal-nav:hover span {
+    visibility: visible;
+}
+
+.modal-child:has(.modal-video) .modal-nav {
+    top: 50%;
+    width: 56px;
+    height: 36px;
+    margin-top: -18px;
+}
+
+.modal-child:has(.modal-video) .modal-nav span {
     visibility: visible;
 }
 
